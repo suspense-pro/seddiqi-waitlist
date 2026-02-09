@@ -1,0 +1,660 @@
+@import "./../../../assets/styles/main.scss";
+
+.orderDetailsContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+  max-width: rem(1200);
+  margin: 0 auto;
+  gap: rem(24);
+  padding: rem(24) rem(20);
+
+  @include md {
+    gap: rem(32);
+    padding: rem(40) rem(60);
+  }
+
+  @include xl {
+    gap: rem(40);
+    padding: rem(60) rem(80);
+  }
+}
+
+.backButton {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(14);
+  line-height: rem(18);
+  letter-spacing: rem(0.6);
+  color: getColorHex("green-dark");
+  display: flex;
+  align-items: center;
+  background: none;
+  border: 0;
+  padding: 0;
+  gap: rem(8);
+  cursor: pointer;
+  align-self: flex-start;
+  margin-bottom: rem(8);
+
+  @include md {
+    font-size: rem(16);
+    line-height: rem(22);
+    gap: rem(12);
+  }
+
+  .backIcon {
+    width: rem(24);
+    height: rem(24);
+    transform: rotate(180deg);
+
+    @include md {
+      width: rem(28);
+      height: rem(28);
+    }
+  }
+
+  span {
+    padding-bottom: rem(2);
+    border-bottom: rem(1) solid getColorHex("green-dark");
+  }
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.orderDetailsBox {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: rem(24);
+  border: rem(1)  getColorHex("grey-light");
+  border-radius: rem(4);
+  background-color: getColorHex("white");
+  gap: rem(24);
+  position: relative;
+
+  @include md {
+    padding: rem(32);
+    gap: rem(32);
+    border-width: rem(2);
+  }
+
+  @include xl {
+    padding: rem(40);
+    gap: rem(40);
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: rem(-6);
+    left: rem(-6);
+    right: rem(-6);
+    bottom: rem(-6);
+    border: rem(1) solid getColorHex("grey-light");
+    border-radius: rem(6);
+    z-index: -1;
+  }
+}
+
+.orderHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  padding-bottom: rem(20);
+  border-bottom: rem(1) solid getColorHex("grey-light");
+
+  @include md {
+    padding-bottom: rem(24);
+  }
+}
+
+.orderInfoHeader {
+  display: flex;
+  flex-direction: column;
+  gap: rem(8);
+}
+
+.orderId {
+  @include heading_regular;
+  font-weight: 500;
+  font-size: rem(14);
+  line-height: rem(26);
+  letter-spacing: rem(0.4);
+  color: getColorHex("black");
+  margin: 0;
+
+  @include md {
+    font-size: rem(16);
+    line-height: rem(30);
+  }
+
+ 
+}
+
+.orderDate {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(12);
+  line-height: rem(20);
+  letter-spacing: rem(0.2);
+  color: getColorHex("grey-mid");
+  margin: 0;
+
+  @include md {
+    font-size: rem(14);
+    line-height: rem(22);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.downloadButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: rem(40);
+  height: rem(40);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: rem(8);
+  transition: opacity 0.3s ease;
+
+  @include md {
+    width: rem(24) ;
+    height: rem(24) ;
+  }
+
+  &:hover {
+    opacity: 0.7;
+  }
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.purchasedItems {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: rem(20);
+
+  @include md {
+    gap: rem(24);
+  }
+}
+
+.sectionTitle {
+  @include heading_regular;
+  font-weight: 500;
+  font-size: rem(18);
+  line-height: rem(24);
+  letter-spacing: rem(0.4);
+  color: getColorHex("black");
+  margin: 0 0 rem(16) 0;
+
+  @include md {
+    font-size: rem(20);
+    line-height: rem(26);
+    margin: 0 0 rem(20) 0;
+  }
+
+  h4 {
+    margin: 0;
+  }
+}
+
+.productItem {
+  display: flex;
+  gap: rem(20);
+  width: 100%;
+  padding-bottom: rem(20);
+  border-bottom: rem(1) solid getColorHex("grey-light");
+
+  @include md {
+    gap: rem(24);
+    padding-bottom: rem(24);
+  }
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+}
+
+.productImageContainer {
+  display: flex;
+  align-self: flex-start;
+  width: rem(120);
+  min-width: rem(120);
+  aspect-ratio: 3/4;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+
+  @include md {
+    width: rem(150);
+    min-width: rem(150);
+  }
+}
+
+.productImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.productDetails {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: rem(8);
+  width: 100%;
+
+  @include md {
+    gap: rem(12);
+  }
+}
+
+.productBrand {
+  @include body_regular;
+  font-weight: 500;
+  font-size: rem(14);
+  line-height: rem(20);
+  letter-spacing: rem(0.4);
+  color: getColorHex("black");
+  margin: 0;
+  text-transform: uppercase;
+
+  @include md {
+    font-size: rem(16);
+    line-height: rem(22);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.productName {
+  @include heading_regular;
+  font-weight: 400;
+  font-size: rem(16);
+  line-height: rem(22);
+  letter-spacing: rem(0.2);
+  color: getColorHex("black");
+  margin: 0;
+
+  @include md {
+    font-size: rem(18);
+    line-height: rem(24);
+  }
+
+  h4 {
+    margin: 0;
+  }
+}
+
+.productModel {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(12);
+  line-height: rem(18);
+  letter-spacing: rem(0.2);
+  color: getColorHex("grey-mid");
+  margin: 0;
+
+  @include md {
+    font-size: rem(14);
+    line-height: rem(20);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.productWarranty {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(12);
+  line-height: rem(18);
+  letter-spacing: rem(0.2);
+  color: getColorHex("grey-mid");
+  margin: rem(4) 0 0 0;
+
+  @include md {
+    font-size: rem(14);
+    line-height: rem(20);
+    margin: rem(8) 0 0 0;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.productPrice {
+  @include heading_regular;
+  font-weight: 500;
+  font-size: rem(16);
+  line-height: rem(22);
+  letter-spacing: rem(0.2);
+  color: getColorHex("black");
+  margin: rem(8) 0 0 0;
+
+  @include md {
+    font-size: rem(18);
+    line-height: rem(24);
+    margin: rem(12) 0 0 0;
+  }
+
+  h4 {
+    margin: 0;
+  }
+}
+
+.orderSummary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: rem(20);
+  border-top: rem(1) solid getColorHex("grey-light");
+
+  @include md {
+    padding-top: rem(24);
+  }
+}
+
+.summaryLabel {
+  @include heading_regular;
+  font-weight: 500;
+  font-size: rem(18);
+  line-height: rem(24);
+  letter-spacing: rem(0.4);
+  color: getColorHex("black");
+  margin: 0;
+
+  @include md {
+    font-size: rem(20);
+    line-height: rem(26);
+  }
+
+  h4 {
+    margin: 0;
+  }
+}
+
+.summaryTotal {
+  @include heading_regular;
+  font-weight: 500;
+  font-size: rem(14);
+  line-height: rem(26);
+  letter-spacing: rem(0.4);
+  color: getColorHex("black");
+  margin: 0;
+
+  @include md {
+    font-size: rem(16);
+    line-height: rem(30);
+  }
+
+  h3 {
+    margin: 0;
+  }
+}
+
+.paymentMethod {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: rem(16);
+  padding-top: rem(20);
+  border-top: rem(1) solid getColorHex("grey-light");
+
+  @include md {
+    padding-top: rem(24);
+    gap: rem(20);
+  }
+}
+
+.paymentDetails {
+  display: flex;
+  flex-direction: column;
+  gap: rem(12);
+}
+
+.paymentType {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(14);
+  line-height: rem(20);
+  letter-spacing: rem(0.2);
+  color: getColorHex("grey-mid");
+  margin: 0;
+  text-transform: capitalize;
+
+  @include md {
+    font-size: rem(16);
+    line-height: rem(22);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.cardInfo {
+  display: flex;
+  align-items: center;
+  gap: rem(16);
+}
+
+.cardLogo {
+  display: flex;
+  align-items: center;
+  width: rem(40);
+  height: rem(24);
+  flex-shrink: 0;
+}
+
+.cardNumber {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(14);
+  line-height: rem(20);
+  letter-spacing: rem(0.2);
+  color: getColorHex("black");
+  margin: 0;
+
+  @include md {
+    font-size: rem(16);
+    line-height: rem(22);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.cardExpiry {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(14);
+  line-height: rem(20);
+  letter-spacing: rem(0.2);
+  color: getColorHex("grey-mid");
+  margin: 0;
+
+  @include md {
+    font-size: rem(16);
+    line-height: rem(22);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.billingAddress {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: rem(16);
+  padding-top: rem(20);
+  border-top: rem(1) solid getColorHex("grey-light");
+
+  @include md {
+    padding-top: rem(24);
+    gap: rem(20);
+  }
+}
+
+.addressDetails {
+  display: flex;
+  flex-direction: column;
+  gap: rem(8);
+}
+
+.addressName {
+  @include body_regular;
+  font-weight: 500;
+  font-size: rem(14);
+  line-height: rem(20);
+  letter-spacing: rem(0.2);
+  color: getColorHex("black");
+  margin: 0;
+
+  @include md {
+    font-size: rem(16);
+    line-height: rem(22);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.addressLine {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(14);
+  line-height: rem(20);
+  letter-spacing: rem(0.2);
+  color: getColorHex("grey-mid");
+  margin: 0;
+
+  @include md {
+    font-size: rem(16);
+    line-height: rem(22);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.purchaseType {
+  display: flex;
+  align-items: center;
+  padding-top: rem(20);
+  border-top: rem(1) solid getColorHex("grey-light");
+
+  @include md {
+    padding-top: rem(24);
+  }
+}
+
+.purchaseTypeText {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(12);
+  line-height: rem(18);
+  letter-spacing: rem(0.4);
+  color: getColorHex("grey-mid");
+  margin: 0;
+  text-transform: uppercase;
+
+  @include md {
+    font-size: rem(14);
+    line-height: rem(20);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.actionButtons {
+  display: flex;
+  gap: rem(16);
+  width: 100%;
+  justify-content: space-between;
+
+  @include md {
+    gap: rem(24);
+  }
+}
+
+.returnRefundButton {
+  @include body_regular;
+  font-weight: 500;
+  text-transform: uppercase;
+  flex: 1;
+  min-width: rem(200);
+  
+
+  @include md {
+    min-width: rem(240);
+  }
+}
+
+.continueShoppingButton {
+  @include body_regular;
+  font-weight: 500;
+  text-transform: uppercase;
+  flex: 1;
+  min-width: rem(200);
+
+  @include md {
+    min-width: rem(240);
+  }
+}
+
+.repairLink {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(12);
+  line-height: rem(18);
+  letter-spacing: rem(0.4);
+  color: getColorHex("green-dark");
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-align: center;
+  width: 100%;
+  margin-top: rem(8);
+
+  @include md {
+    font-size: rem(14);
+    line-height: rem(20);
+    margin-top: rem(12);
+  }
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+

@@ -1,0 +1,240 @@
+@import "./../../../assets/styles/main.scss";
+.backButton{
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(14);
+  line-height: rem(18);
+  letter-spacing: rem(0.6);
+  color: getColorHex("green-dark");
+  display: flex;
+  background: none;
+  border: 0;
+  padding: 0;
+  position: relative;
+  align-items: center;
+  margin-bottom: rem(8);
+
+  @include md{
+    display: none;
+    margin: 0;
+  }
+
+  &::before{
+    content: "";
+    display: flex;
+    position: relative;
+    background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cmask id='path-1-inside-1_12210_150031' fill='white'%3E%3Cpath d='M15.6001 4.80001L8.4001 12L15.6001 19.2'/%3E%3C/mask%3E%3Cpath d='M8.4001 12L7.69299 11.2929L7.69299 12.7071L8.4001 12ZM14.893 4.0929L7.69299 11.2929L9.1072 12.7071L16.3072 5.50712L14.893 4.0929ZM7.69299 12.7071L14.893 19.9071L16.3072 18.4929L9.1072 11.2929L7.69299 12.7071Z' fill='%23282828' mask='url(%23path-1-inside-1_12210_150031)'/%3E%3C/svg%3E%0A");
+    width: rem(24);
+    height: rem(24);
+  }
+
+  span{
+    padding-bottom: rem(2);
+    border-bottom: rem(1) solid getColorHex("green-dark");
+  }
+}
+
+.accountBookingContainer{
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  //gap: rem(10);
+
+  & > div{
+    transition: transform 0.3s ease-in-out;
+    align-self: flex-start;
+    max-height: 0;
+    //transform: translateX(-100%); //remove this line once styling is done
+
+    @include md{
+
+      &:first-child{
+        max-height: 100%;
+      }
+    }
+  }
+
+  &.haveSecondLevel{
+
+    & > div{
+      transform: translateX(-100%);
+    }
+
+    &.haveThirdLevel{
+      
+      & > div{
+        transform: translateX(-200%);
+      }
+    }
+  }
+}
+
+.bookingContainer {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  text-align: left;
+  width: 100%;
+  min-width: 100%;
+  row-gap: rem(24);
+  justify-content: space-between;
+  align-self: flex-start;
+  height: 0;
+
+  @include md{
+    row-gap: rem(32);
+  }
+
+  &.isShowing{
+    max-height: 100%;
+    height: auto;
+  }
+
+  &.bookingSectionShowing{
+    height: auto;
+  }
+}
+
+.bookingTitle {
+  display: flex;
+  align-items: center;
+  width: 100%;
+
+  h2 {
+    @include heading_medium;
+    //font-weight: 500;
+    font-size: rem(28);
+    line-height: rem(34);
+    letter-spacing: rem(0.6);
+    color: getColorHex("green-dark");
+    text-transform: uppercase;
+    margin: 0;
+    display: block;
+
+    @include md{
+      font-size: rem(32);
+      line-height: rem(36);
+    }
+  }
+}
+
+.bookingHistoryListing{
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: rem(24);
+
+  @include md{
+    gap: rem(32);
+  }
+}
+
+.bookingHistory, .noBookingHistory{
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: rem(16);
+  padding: rem(20);
+  border: rem(1) solid getColorHex("grey-light");
+
+  @include md{
+    gap: rem(24);
+    padding: rem(28) rem(32);
+  }
+}
+
+.noBookingHistory{
+  flex-direction: column;
+  align-items: center;
+
+  p, .bookingTitle{
+    @include body_regular;
+    font-weight: 400;
+    font-size: rem(12);
+    line-height: rem(20);
+    letter-spacing: rem(0.2);
+    margin: 0;
+    color: getColorHex("grey-mid");
+
+    @include md{
+      font-size: rem(14);
+      line-height: rem(22);
+    }
+  }
+}
+
+.bookingHistoryImage{
+  display: flex;
+  align-self: flex-start;
+  width: 17.86%;
+  min-width: rem(60);
+  aspect-ratio: 3/4;
+
+  @include md{
+    width: 23%;
+  }
+}
+
+.bookingHistoryDetails{
+  display: flex;
+  flex-direction: column;
+
+  h3{
+    @include heading_regular;
+    font-weight: 500;
+    font-size: rem(18);
+    line-height: rem(26);
+    letter-spacing: rem(0.4);
+    color: getColorHex("black");
+    margin: 0;
+
+    @include md{
+      font-size: rem(26);
+      line-height: rem(36);
+      letter-spacing: rem(0.6);
+      margin: 0; //rem(20) 0 0;
+    }
+  }
+
+  .details{
+    display: flex;
+    flex-direction: column;
+    margin: rem(8) 0 0;
+
+    @include md{
+      margin: rem(12) 0 0;
+    }
+  }
+
+  p{
+    @include body_regular;
+    font-weight: 400;
+    font-size: rem(12);
+    line-height: rem(20);
+    letter-spacing: rem(0.2);
+    margin: 0;
+    color: getColorHex("grey-mid");
+
+    @include md{
+      font-size: rem(14);
+      line-height: rem(22);
+    }
+  }
+}
+
+.getDirectionButton{
+  @include body_regular;
+  font-weight: 500;
+  display: inline-block;
+  text-transform: none;
+  margin: rem(8) 0 0;
+
+  @include md{
+    margin: rem(24) 0 0;
+  }
+
+  span{
+    margin: 0;
+  }
+}

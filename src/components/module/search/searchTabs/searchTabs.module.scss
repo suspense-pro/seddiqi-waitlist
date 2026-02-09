@@ -1,0 +1,68 @@
+@import "../../assets/styles/main.scss";
+
+.tabsContainer {
+  @include md{
+    margin-bottom: rem(32);
+  }
+}
+
+.tabs {
+  display: flex;
+  border-bottom: rem(1) solid getColorHex("grey-light");
+
+  @include md{
+    max-width: rem(390);
+  }
+}
+
+.tab {
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 0;
+  cursor: pointer;
+  color: getColorHex("brown-grey");
+  width: 100%;
+
+  @include md{
+    max-width: rem(130);
+    padding-left: rem(15);
+  }
+ 
+}
+
+.tab:last-child {
+  margin-right: 0;
+}
+
+.active {
+  border-bottom: rem(2) solid getColorHex("chocolate-brown");
+  font-weight: bold;
+  color: getColorHex("brown-dark");
+}
+
+h5.watchesTab,
+h5.jewelleryTab,
+h5.storiesTab {
+  @include heading_regular;
+  font-size: rem(14);
+  line-height: rem(20);
+  letter-spacing: rem(0.4);
+  text-transform: uppercase;
+  margin: rem(28) 0 rem(8);
+  display: flex;
+  gap: rem(4);
+  align-items: center;
+  font-weight: normal;
+  justify-content: center;
+
+
+  @include md {
+    margin-block-start: rem(40);
+    margin-block-end: rem(10);
+    justify-content: flex-start;
+  }
+
+  .count {
+    font-size: rem(11);
+  }
+}

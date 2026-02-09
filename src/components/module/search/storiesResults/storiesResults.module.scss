@@ -1,0 +1,85 @@
+@import "../../assets/styles/main.scss";
+
+.storiesContainer {
+  position: relative;
+  padding-bottom: rem(80);
+  overflow-y: auto;
+  max-height: rem(500);
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;     /* Firefox */
+
+  &::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+  }
+
+  @include md-max {
+    padding-top: rem(20);
+  }
+  
+
+  h2 {
+    margin-bottom: rem(40);
+  }
+}
+
+.searchStoryTitle {
+  margin-bottom: rem(24);
+  font-size: rem(16);
+  line-height: rem(26);
+  letter-spacing: rem(0.2);
+  text-transform: uppercase;
+  color: getColorHex("grey");
+
+
+  @include md-max {
+    margin-top: 0;
+  }
+
+}
+
+.viewAllBtn {
+  text-transform: capitalize;
+  color: getColorHex("grey-space") !important;
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(14);
+  line-height: rem(18);
+  letter-spacing: rem(0.6);
+  border-bottom: 1px solid getColorHex("grey-space");
+}
+
+.viewAllBtnContainer {
+  margin-top: rem(24);
+
+  @include md-max {
+    position: absolute;
+    top: rem(20);
+    right: rem(0);
+    margin-top: 0;
+    justify-content: flex-start;
+  }
+}
+
+.storyCards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: rem(24) rem(80);
+}
+
+.storyCard {
+  flex: 1 1 rem(380);
+  box-sizing: border-box;
+ 
+  @include md {
+    flex: 1 1 calc(50% - 40px);
+    max-width: rem(380);
+  }
+
+  a {
+    display: block;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+  }
+}

@@ -1,0 +1,44 @@
+@import "./../../../../assets/styles/main.scss";
+
+.gridWrapper {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.variantRow {
+  display: table-row;
+}
+
+.variantCard {
+  display: table-cell;
+  border: rem(1) solid getColorHex("grey-light-4", 0.6);
+  // padding: rem(16);
+  text-align: center;
+  vertical-align: middle;
+  background: getColorHex("white");
+  cursor: pointer;
+  height: rem(430);
+}
+
+.imageWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  // height: 140px;
+  margin-bottom: rem(10);
+}
+
+.title {
+  font-size: rem(14);
+  color: getColorHex("black-dark");
+}
+
+.selected {
+  border: rem(1) solid getColorHex("grey-light-4");
+  height: rem(430);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}

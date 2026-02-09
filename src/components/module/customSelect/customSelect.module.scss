@@ -1,0 +1,135 @@
+@import "./../../../assets/styles/main.scss";
+
+.customSelect {
+  position: relative;
+  height: rem(46);
+  width: rem(61);
+  min-width: rem(61);
+  flex: 0 0 rem(61);
+  align-self: flex-start;
+
+  height: rem(46);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  [dir="rtl"] & {
+    direction: rtl;
+  }
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.isDisabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.dropdownLabel {
+  @include body_regular;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  font-size: rem(16);
+  transform: translateY(rem(-40)) scale(0.8);
+  color: getColorHex("grey");
+  line-height: rem(26);
+  letter-spacing: rem(0.2);
+
+  [dir="rtl"] & {
+    right: 0;
+    left: auto;
+  }
+}
+
+.control {
+  @include body_regular;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: transparent;
+  border: none;
+  border-bottom: rem(1) solid getColorHex("grey-light");
+  height: rem(40);
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.3s;
+  font-size: rem(16);
+
+  &:focus {
+    outline: none;
+    border-bottom-color: getColorHex("black");
+  }
+
+  [dir="rtl"] & {
+    text-align: right;
+    padding: 0 rem(4) 0 rem(18);
+  }
+}
+
+.value {
+  color: getColorHex("grey");
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.arrow {
+  position: absolute;
+  right: rem(4);
+  width: rem(12);
+  height: rem(12);
+  fill: getColorHex("grey");
+  pointer-events: none;
+
+  [dir="rtl"] & {
+    right: auto;
+    left: rem(4);
+  }
+}
+
+.listbox {
+  position: absolute;
+  z-index: 1000;
+  left: 0;
+  right: 0;
+  top: 100%;
+  margin-top: rem(6);
+
+  background: getColorHex("white");
+  border: rem(1) solid getColorHex("grey-light");
+  border-radius: rem(4);
+  max-height: rem(200);
+  overflow: auto;
+
+  list-style: none;
+  margin: 0;
+  padding: rem(4) 0;
+  text-align: left;
+
+  [dir="rtl"] & {
+    text-align: right;
+  }
+}
+
+.option {
+  @include body_regular;
+  display: block;
+  width: 100%;
+  font-size: rem(16);
+  line-height: rem(24);
+  padding: rem(8) rem(12);
+  cursor: pointer;
+  color: getColorHex("black-dark");
+  background: transparent;
+}
+
+.listbox .option.isActive:hover,
+.listbox .option:hover {
+  background: getColorHex("opulent-bronze");
+  color: getColorHex("white");
+}

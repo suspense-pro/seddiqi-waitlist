@@ -1,0 +1,10 @@
+@import "../../assets/styles/main.scss";
+
+.searchResultNotFoundMessage {
+    padding-top: rem(20);
+
+    p {
+        padding: 0;
+        margin: 0;
+    }
+}

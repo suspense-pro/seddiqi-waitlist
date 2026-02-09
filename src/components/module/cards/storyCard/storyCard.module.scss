@@ -1,0 +1,107 @@
+@import "./../../../../assets/styles/main.scss";
+
+.storyCardContainer {
+  display: flex;
+  gap: rem(20);
+
+  @include iphone12-fix {
+    gap: unset;
+
+    &>* {
+      margin-bottom: rem(20);
+    }
+
+    &>*:last-child {
+      margin-bottom: rem(0);
+    }
+  }
+
+  cursor: pointer;
+
+  width: 100%;
+  height: 100%;
+
+  @include md {
+    height: rem(109);
+  }
+
+  flex-direction: column;
+
+  @include sm {
+    flex-direction: row;
+  }
+
+
+  .imgContainer {
+    position: relative;
+    width: 100%;
+    height: rem(227);
+
+    @include sm {
+      width: rem(160);
+      height: rem(109);
+    }
+  }
+
+  .image {
+    border-radius: rem(16 0 16 0);
+    object-fit: cover;
+
+    @include sm {
+      width: rem(160);
+      height: rem(109);
+    }
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: rem(12);
+
+    @include iphone12-fix {
+      gap: unset;
+
+      &>* {
+        margin-bottom: rem(12);
+      }
+    }
+
+    width: 100%;
+
+    @include sm {
+      width: rem(220);
+    }
+
+    .title {
+      @include heading_light;
+      color: getColorHex("brown-dark");
+
+      font-size: rem(14);
+      line-height: rem(20);
+      letter-spacing: rem(0.4);
+      margin: rem(0);
+
+      @include ellipses;
+
+      @include md {
+        font-size: rem(16);
+      }
+
+      [dir="rtl"] & {
+        text-align: right;
+      }
+    }
+
+    .subtitle {
+      @include body_light;
+      color: getColorHex("grey-mid");
+      font-size: rem(12);
+      line-height: rem(22);
+      @include ellipses;
+
+      @include md {
+        font-size: rem(14);
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+@import "./../../../assets/styles/main.scss";
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(rem(150), 1fr));
+  gap: rem(1);
+  border-top: rem(1) solid getColorHex("grey-light-4", 0.4);
+  border-left: rem(1) solid getColorHex("grey-light-4", 0.4);
+
+  & > * {
+    border-right: rem(1) solid getColorHex("grey-light-4", 0.4);
+    border-bottom: rem(1) solid getColorHex("grey-light-4", 0.4);
+  }
+
+  @include md {
+    grid-template-columns: repeat(auto-fit, minmax(rem(346.75), 1fr));
+  }
+
+  @include xxl {
+    grid-template-columns: repeat(4, minmax(rem(346.75), 1fr));
+  }
+}

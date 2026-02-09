@@ -1,0 +1,352 @@
+@import "./../../../assets/styles/main.scss";
+
+.waitlistsContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: rem(24);
+
+  @include md {
+    gap: rem(32);
+  }
+
+  @include xl {
+    gap: rem(40);
+  }
+}
+
+.waitlistTitle {
+  @include heading_regular;
+ 
+  font-size: rem(28);
+  line-height: rem(34);
+  letter-spacing: rem(0.6);
+  color: getColorHex("green-dark");
+  text-transform: uppercase;
+  margin: 0;
+  display: block;
+
+  @include md {
+    font-size: rem(32);
+    line-height: rem(36);
+  }
+
+  @include xl {
+    font-size: rem(36);
+    line-height: rem(42);
+  }
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.waitlistImageContainer {
+  display: flex;
+  width: 100%;
+  position: relative;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+
+  @include md {
+    aspect-ratio: 2/3;
+  }
+}
+
+.waitlistImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.waitlistEmptyBox {
+  display: flex;
+  flex-direction: column;
+  gap: rem(24);
+  padding: rem(24);
+  border: rem(2) dashed getColorHex("blue");
+  border-radius: rem(4);
+
+  @include md {
+    padding: rem(32);
+    gap: rem(32);
+  }
+
+  @include xl {
+    padding: rem(40);
+    gap: rem(40);
+  }
+}
+
+.emptyText {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(14);
+  line-height: rem(22);
+  letter-spacing: rem(0.2);
+  color: getColorHex("dark-brown");
+  margin: 0;
+  text-align: center;
+
+  @include md {
+    font-size: rem(16);
+    line-height: rem(26);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.contactIcons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: rem(20);
+
+  @include md {
+    gap: rem(24);
+  }
+
+  @include xl {
+    gap: rem(32);
+  }
+}
+
+.iconLink {
+  display: flex;
+  text-decoration: none;
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: scale(1.1);
+  }
+}
+
+.iconContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: rem(56);
+  height: rem(56);
+  border-radius: 50%;
+  background-color: getColorHex("grey-light");
+  transition: background-color 0.3s ease;
+
+  @include md {
+    width: rem(64);
+    height: rem(64);
+  }
+
+  @include xl {
+    width: rem(72);
+    height: rem(72);
+  }
+
+  &:hover {
+    background-color: getColorHex("green-dark");
+    
+    .icon {
+      path {
+        stroke: getColorHex("white");
+      }
+      path[fill] {
+        fill: getColorHex("white");
+      }
+    }
+  }
+}
+
+.icon {
+  width: rem(24);
+  height: rem(24);
+  transition: all 0.3s ease;
+
+  @include md {
+    width: rem(28);
+    height: rem(28);
+  }
+
+  @include xl {
+    width: rem(32);
+    height: rem(32);
+  }
+}
+
+// Waitlist Grid Styles
+.waitlistGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: rem(24);
+  width: 100%;
+
+  @include md {
+    grid-template-columns: repeat(2, 1fr);
+    gap: rem(32);
+  }
+
+  @include xl {
+    gap: rem(40);
+  }
+}
+
+.waitlistCard {
+  display: flex;
+  flex-direction: row;
+  gap: rem(16);
+  padding: rem(20);
+  border: rem(1) solid getColorHex("grey-light");
+  width: 100%;
+
+  @include md {
+    gap: rem(24);
+    padding: rem(28) rem(32);
+  }
+}
+
+.cardImageContainer {
+  display: flex;
+  align-self: flex-start;
+  width: 30%;
+  min-width: rem(100);
+  aspect-ratio: 3/4;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+
+  @include md {
+    width: 35%;
+  }
+}
+
+.cardImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.cardDetails {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: rem(8);
+
+ 
+}
+
+.brand {
+  @include body_regular;
+  font-weight: 500;
+  font-size: rem(14);
+  line-height: rem(20);
+  letter-spacing: rem(0.4);
+  color: getColorHex("black");
+  margin: 0;
+  text-transform: uppercase;
+
+  @include md {
+    font-size: rem(16);
+    line-height: rem(22);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.model {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(12);
+  line-height: rem(18);
+  letter-spacing: rem(0.2);
+  color: getColorHex("grey-mid");
+  margin: 0;
+
+  @include md {
+    font-size: rem(14);
+    line-height: rem(20);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.price {
+  @include body_regular;
+  font-weight: 500;
+  font-size: rem(14);
+  line-height: rem(20);
+  letter-spacing: rem(0.2);
+  color: getColorHex("black");
+  margin: rem(8) 0 0 0;
+
+  @include md {
+    font-size: rem(16);
+    line-height: rem(22);
+    margin: rem(12) 0 0 0;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.cancelButton {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(12);
+  line-height: rem(18);
+  letter-spacing: rem(0.4);
+  color: getColorHex("green-dark");
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-align: left;
+  margin: rem(8) 0 0 0;
+  transition: color 0.3s ease;
+
+  @include md {
+    font-size: rem(14);
+    line-height: rem(20);
+    margin: rem(12) 0 0 0;
+  }
+
+  &:hover {
+    color: getColorHex("green-dark");
+    opacity: 0.8;
+  }
+}
+
+.viewAllContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: rem(24) 0 0 0;
+
+  @include md {
+    margin: rem(32) 0 0 0;
+  }
+
+  @include xl {
+    margin: rem(40) 0 0 0;
+  }
+}
+
+.viewAllButton {
+  @include body_regular;
+  font-weight: 500;
+  text-transform: uppercase;
+  min-width: rem(200);
+
+  @include md {
+    min-width: rem(240);
+  }
+}
+

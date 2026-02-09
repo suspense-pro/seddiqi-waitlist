@@ -1,0 +1,212 @@
+@import "../../assets/styles/main.scss";
+
+.searchStoryTitle {
+  margin-bottom: rem(30);
+  font-size: rem(16);
+  line-height: rem(44);
+  letter-spacing: rem(0.6);
+  text-transform: capitalize;
+  color: getColorHex("black-dark");
+  margin-top: rem(0);
+}
+
+.storiesContainer {
+  display: flex;
+  flex-direction: column;
+  max-width: rem(1440);
+  margin: auto;
+  padding: 0 rem(32);
+
+  @include md {
+    padding: 0 rem(60);
+  }
+
+  .storiesSearchResultStoryCard {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    cursor: pointer;
+    height: 100%;
+    text-align: center;
+    align-items: center;
+
+    &>div:first-child {
+      width: 100%;
+      height: rem(336);
+
+      @include md {
+        height: rem(407);
+      }
+
+      img {
+        width: 100%;
+        height: rem(336);
+
+        @include md {
+          height: rem(407);
+        }
+      }
+    }
+
+    :global(.story-card-content) {
+      width: 100%;
+
+      &>div>span {
+        font-size: rem(18);
+        line-height: rem(26);
+        letter-spacing: rem(0.4);
+        text-transform: uppercase;
+
+        @include md {
+          font-size: rem(26);
+          line-height: rem(32);
+          line-height: rem(32);
+          letter-spacing: rem(0.6);
+        }
+      }
+
+    }
+
+
+    .content {
+      align-items: center;
+    }
+  }
+
+  .storyCards {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    text-align: center;
+    gap: rem(32);
+
+    @include md {
+      gap: rem(48);
+    }
+
+    .buttonContainer {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      padding-top: rem(12);
+    }
+  }
+
+  .storyCardStyles {
+    flex: 1 1 100%;
+    margin-bottom: auto;
+
+    @include md {
+      flex: 0 1 calc(33.33% - 32px);
+      box-sizing: border-box;
+
+      .storyCardContainer {
+        display: flex;
+        gap: rem(20);
+        cursor: pointer;
+
+        width: 100%;
+        height: 100%;
+
+        @include md {
+          height: rem(109);
+        }
+
+        flex-direction: column;
+
+        @include sm {
+          flex-direction: column !important;
+        }
+
+        .imgContainer {
+          position: relative;
+          width: rem(407);
+          height: rem(407);
+        }
+
+        .image {
+          border-radius: rem(16 0 16 0);
+          object-fit: cover;
+
+          @include sm {
+            width: rem(160);
+            height: rem(109);
+          }
+        }
+
+        .content {
+          display: flex;
+          flex-direction: column;
+          gap: rem(12);
+
+          width: 100%;
+
+          @include sm {
+            width: rem(220);
+          }
+
+          .title {
+            @include heading_light;
+
+            font-size: rem(14);
+            line-height: rem(20);
+            letter-spacing: rem(0.4);
+            margin: rem(0);
+
+            @include ellipses;
+
+            @include md {
+              font-size: rem(16);
+            }
+          }
+
+          .subtitle {
+            @include body_light;
+            color: getColorHex("black-dark");
+            font-size: rem(12);
+            line-height: rem(22);
+            @include ellipses;
+
+            @include md {
+              font-size: rem(14);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .resultFooter {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-top: rem(40);
+    padding-bottom: rem(40);
+    gap: rem(20);
+
+    @include md {
+      padding-top: rem(60);
+      padding-bottom: rem(60);
+    }
+
+    p {
+      color: getColorHex("grey-mid");
+      font-size: rem(12);
+      margin: 0;
+
+      @include md {
+        font-size: rem(16);
+      }
+    }
+
+    :global(.button) {
+      width: 100%;
+      max-width: rem(200);
+
+      @include md {
+        max-width: rem(220);
+      }
+    }
+  }
+}

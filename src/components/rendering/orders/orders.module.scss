@@ -1,0 +1,771 @@
+@import "./../../../assets/styles/main.scss";
+
+.ordersContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: rem(24);
+
+  @include md {
+    gap: rem(32);
+  }
+
+  @include xl {
+    gap: rem(40);
+  }
+}
+
+.ordersTitle {
+  @include heading_regular;
+  font-weight: 500;
+  font-size: rem(28);
+  line-height: rem(34);
+  letter-spacing: rem(0.6);
+  color: getColorHex("green-dark");
+  text-transform: uppercase;
+  margin: 0;
+  display: block;
+
+  @include md {
+    font-size: rem(32);
+    line-height: rem(36);
+  }
+
+  @include xl {
+    font-size: rem(36);
+    line-height: rem(42);
+  }
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.ordersEmptyBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: rem(24);
+  padding: rem(40) rem(24); 
+  background-color: getColorHex("white");
+  width: 100%;
+
+  @include md {
+    padding: rem(60) rem(40);
+    gap: rem(32);
+  }
+
+  @include xl {
+    padding: rem(80) rem(60);
+    gap: rem(40);
+  }
+}
+
+.emptyText {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(14);
+  line-height: rem(22);
+  letter-spacing: rem(0.2);
+  color: getColorHex("grey-mid");
+  margin: 0;
+  text-align: center;
+
+  @include md {
+    font-size: rem(16);
+    line-height: rem(26);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.discoverButton {
+  @include body_regular;
+  font-weight: 500;
+  text-transform: uppercase;
+  min-width: rem(200);
+  margin-top: rem(8);
+
+  @include md {
+    min-width: rem(240);
+    margin-top: rem(12);
+  }
+}
+
+.ordersList {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: rem(24);
+
+  @include md {
+    gap: rem(32);
+  }
+}
+
+// Tabs Styles
+.tabs {
+  display: flex;
+  gap: rem(32);
+  border-bottom: rem(1) solid getColorHex("grey-light");
+  margin-bottom: rem(24);
+
+  @include md {
+    margin-bottom: rem(32);
+    gap: rem(40);
+  }
+}
+
+.tab {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(14);
+  line-height: rem(22);
+  letter-spacing: rem(0.4);
+  color: getColorHex("grey-mid");
+  background: none;
+  border: none;
+  padding: 0 0 rem(12) 0;
+  cursor: pointer;
+  text-transform: uppercase;
+  position: relative;
+  transition: color 0.3s ease;
+
+  @include md {
+    font-size: rem(16);
+    line-height: rem(26);
+    padding: 0 0 rem(16) 0;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: rem(2);
+    background-color: getColorHex("dark-brown");
+    transition: width 0.3s ease;
+  }
+
+  &:hover {
+    color: getColorHex("black");
+  }
+
+  &.activeTab {
+    color: getColorHex("dark-brown");
+    font-weight: 500;
+
+    &::after {
+      width: 100%;
+    }
+  }
+}
+
+// Orders Section
+.ordersSection {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: rem(24);
+  margin-bottom: rem(32);
+
+  @include md {
+    gap: rem(32);
+    margin-bottom: rem(40);
+  }
+}
+
+.sectionTitle {
+  @include heading_regular;
+  font-weight: 500;
+  font-size: rem(20);
+  line-height: rem(26);
+  letter-spacing: rem(0.4);
+  color: getColorHex("black");
+  text-transform: uppercase;
+  margin: 0 0 rem(16) 0;
+
+  @include md {
+    font-size: rem(24);
+    line-height: rem(30);
+    margin: 0 0 rem(24) 0;
+  }
+
+  h3 {
+    margin: 0;
+  }
+}
+
+// Order Card Styles
+.orderCard {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: rem(24);
+  border: rem(1) solid getColorHex("grey-light");
+  background-color: getColorHex("white");
+  gap: rem(20);
+
+  @include md {
+    padding: rem(32);
+    gap: rem(24);
+  }
+}
+
+.orderHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  padding-bottom: rem(16);
+  border-bottom: rem(1) solid getColorHex("grey-light");
+
+  @include md {
+    padding-bottom: rem(20);
+  }
+}
+
+.orderInfo {
+  display: flex;
+  flex-direction: column;
+  gap: rem(8);
+}
+
+.orderId {
+  @include body_regular;
+  font-weight: 500;
+  font-size: rem(14);
+  line-height: rem(20);
+  letter-spacing: rem(0.4);
+  color: getColorHex("black");
+  margin: 0;
+
+  @include md {
+    font-size: rem(16);
+    line-height: rem(22);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.orderDate {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(12);
+  line-height: rem(18);
+  letter-spacing: rem(0.2);
+  color: getColorHex("grey-mid");
+  margin: 0;
+
+  @include md {
+    font-size: rem(14);
+    line-height: rem(20);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.orderStatusContainer {
+  display: flex;
+  align-items: center;
+}
+
+.orderStatus {
+  @include body_regular;
+  font-weight: 500;
+  font-size: rem(12);
+  line-height: rem(18);
+  letter-spacing: rem(0.4);
+  padding: rem(4) rem(12);
+  border-radius: rem(20);
+  text-transform: uppercase;
+  margin: 0;
+
+  @include md {
+    font-size: rem(14);
+    line-height: rem(20);
+    padding: rem(6) rem(16);
+  }
+
+  &.pending { 
+    color: getColorHex("green-dark");
+  }
+
+  &.delivered { 
+    color: getColorHex("black");
+  }
+
+  &.returned,
+  &.return_completed { 
+    color: getColorHex("grey-mid");
+  }
+}
+
+// Product Items
+.orderProducts {
+  display: flex;
+  flex-direction: column;
+  gap: rem(24);
+  width: 100%;
+
+  @include md {
+    gap: rem(32);
+  }
+}
+
+.productItem {
+  display: flex;
+  gap: rem(16);
+  width: 100%;
+
+  @include md {
+    gap: rem(24);
+  }
+}
+
+.productImageContainer {
+  display: flex;
+  align-self: flex-start;
+  width: rem(100);
+  min-width: rem(100);
+  aspect-ratio: 3/4;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+
+  @include md {
+    width: rem(120);
+    min-width: rem(120);
+  }
+}
+
+.productImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.productDetails {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: rem(8);
+  width: 100%;
+
+  @include md {
+    gap: rem(12);
+  }
+}
+
+.productBrand {
+  @include body_regular;
+  font-weight: 500;
+  font-size: rem(14);
+  line-height: rem(20);
+  letter-spacing: rem(0.4);
+  color: getColorHex("black");
+  margin: 0;
+  text-transform: uppercase;
+
+  @include md {
+    font-size: rem(16);
+    line-height: rem(22);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.productModel {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(12);
+  line-height: rem(18);
+  letter-spacing: rem(0.2);
+  color: getColorHex("grey-mid");
+  margin: 0;
+
+  @include md {
+    font-size: rem(14);
+    line-height: rem(20);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.productReference {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(12);
+  line-height: rem(18);
+  letter-spacing: rem(0.2);
+  color: getColorHex("grey-mid");
+  margin: 0;
+
+  @include md {
+    font-size: rem(14);
+    line-height: rem(20);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.productPrice {
+  @include body_regular;
+  font-weight: 500;
+  font-size: rem(14);
+  line-height: rem(20);
+  letter-spacing: rem(0.2);
+  color: getColorHex("black");
+  margin: rem(4) 0 0 0;
+
+  @include md {
+    font-size: rem(16);
+    line-height: rem(22);
+    margin: rem(8) 0 0 0;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.productWarranty {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(12);
+  line-height: rem(18);
+  letter-spacing: rem(0.2);
+  color: getColorHex("grey-mid");
+  margin: rem(4) 0 0 0;
+
+  @include md {
+    font-size: rem(14);
+    line-height: rem(20);
+    margin: rem(8) 0 0 0;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.orderActions {
+  display: flex;
+  width: 100%;
+  margin-top: rem(8);
+
+  @include md {
+    margin-top: rem(12);
+  }
+}
+
+.viewDetailsButton {
+  @include body_regular;
+  font-weight: 500;
+  text-transform: uppercase;
+  min-width: rem(180);
+}
+
+// Delivery Info
+.deliveryInfo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: rem(16);
+  border-top: rem(1) solid getColorHex("grey-light");
+
+  @include md {
+    padding-top: rem(20);
+  }
+}
+
+.deliveryText {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(12);
+  line-height: rem(18);
+  letter-spacing: rem(0.2);
+  color: getColorHex("grey-mid");
+  margin: 0;
+
+  @include md {
+    font-size: rem(14);
+    line-height: rem(20);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.cancelOrderLink {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(12);
+  line-height: rem(18);
+  letter-spacing: rem(0.4);
+  color: getColorHex("green-dark");
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-align: right;
+
+  @include md {
+    font-size: rem(14);
+    line-height: rem(20);
+  }
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+// Return Policy
+.returnPolicy {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: rem(16);
+  border-top: rem(1) solid getColorHex("grey-light");
+
+  @include md {
+    padding-top: rem(20);
+  }
+}
+
+.returnText {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(12);
+  line-height: rem(18);
+  letter-spacing: rem(0.2);
+  color: getColorHex("grey-mid");
+  margin: 0;
+
+  @include md {
+    font-size: rem(14);
+    line-height: rem(20);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.startReturnLink {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(12);
+  line-height: rem(18);
+  letter-spacing: rem(0.4);
+  color: getColorHex("green-dark");
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-align: right;
+
+  @include md {
+    font-size: rem(14);
+    line-height: rem(20);
+  }
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+// Return Status
+.returnStatus {
+  display: flex;
+  flex-direction: column;
+  gap: rem(8);
+  padding-top: rem(16);
+  border-top: rem(1) solid getColorHex("grey-light");
+
+  @include md {
+    padding-top: rem(20);
+    gap: rem(12);
+  }
+}
+
+.returnStatusText {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(12);
+  line-height: rem(18);
+  letter-spacing: rem(0.2);
+  color: getColorHex("grey-mid");
+  margin: 0;
+
+  @include md {
+    font-size: rem(14);
+    line-height: rem(20);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.refundProcessText {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(12);
+  line-height: rem(18);
+  letter-spacing: rem(0.2);
+  color: getColorHex("grey-mid");
+  margin: 0;
+
+  @include md {
+    font-size: rem(14);
+    line-height: rem(20);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.refundStatus {
+  @include body_regular;
+  font-weight: 500;
+  font-size: rem(12);
+  line-height: rem(18);
+  letter-spacing: rem(0.4);
+  color: getColorHex("green-dark");
+  margin: 0;
+  text-align: right;
+
+  @include md {
+    font-size: rem(14);
+    line-height: rem(20);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+// Return Expired
+.returnExpired {
+  padding-top: rem(16);
+  border-top: rem(1) solid getColorHex("grey-light");
+
+  @include md {
+    padding-top: rem(20);
+  }
+}
+
+.returnExpiredText {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(12);
+  line-height: rem(18);
+  letter-spacing: rem(0.2);
+  color: getColorHex("grey-mid");
+  margin: 0;
+
+  @include md {
+    font-size: rem(14);
+    line-height: rem(20);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+// Return Completed
+.returnCompleted {
+  display: flex;
+  flex-direction: column;
+  gap: rem(8);
+  padding-top: rem(16);
+  border-top: rem(1) solid getColorHex("grey-light");
+
+  @include md {
+    padding-top: rem(20);
+    gap: rem(12);
+  }
+}
+
+.returnCompletedText {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(12);
+  line-height: rem(18);
+  letter-spacing: rem(0.2);
+  color: getColorHex("grey-mid");
+  margin: 0;
+
+  @include md {
+    font-size: rem(14);
+    line-height: rem(20);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+// Load More
+.loadMoreContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-top: rem(24);
+
+  @include md {
+    margin-top: rem(32);
+  }
+
+  @include xl {
+    margin-top: rem(40);
+  }
+}
+
+.loadMoreButton {
+  @include body_regular;
+  font-weight: 500;
+  text-transform: uppercase;
+  min-width: rem(200);
+
+  @include md {
+    min-width: rem(240);
+  }
+}
+
+.noOrdersMessage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: rem(40) rem(24);
+  border: rem(1) solid getColorHex("grey-light");
+  background-color: getColorHex("white");
+  width: 100%;
+
+  @include md {
+    padding: rem(60) rem(40);
+  }
+}
+

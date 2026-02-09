@@ -1,0 +1,31 @@
+@import './../../../../assets/styles/main.scss';
+
+.variantSelector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: rem(10);
+  margin-top: rem(-20);
+}
+
+.variant,
+.variantExtra {
+  flex: 1 1 calc(25% - 10px);
+  aspect-ratio: 1 / 1;
+  max-width: rem(82); 
+  background: getColorHex("green-greyish");
+  position: relative;
+  cursor: pointer;
+  border-bottom: rem(1) solid transparent;
+  transition: border-color 0.3s ease;
+}
+
+.variant.selected {
+  border-bottom: rem(1) solid getColorHex("green-dark");
+}
+
+.variantExtra {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: rem(14);
+}

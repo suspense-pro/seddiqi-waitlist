@@ -1,0 +1,21 @@
+@import "../../assets/styles/main.scss";
+
+h1.searchResultLabel {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    font-size: rem(22);
+    color: getColorHex("green-dark");
+    line-height: 1;
+    margin-bottom: rem(20);
+    margin-top: rem(40);
+    padding: 0 rem(32);
+
+    @include md {
+        font-size: rem(32);
+        margin-bottom: rem(60);
+        margin-top: rem(60);
+        padding: 0 rem(60);
+    }
+}

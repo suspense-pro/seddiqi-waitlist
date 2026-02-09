@@ -1,0 +1,115 @@
+@import "./../../../../assets/styles/main.scss";
+
+.container {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 99999;
+  background-color: getColorHex("black-dark");
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: rem(33);
+  padding: rem(20);
+
+  @include md {
+    padding: rem(20);
+  }
+
+  .closeIcon {
+    position: absolute;
+    right: rem(28);
+    top: rem(40);
+    cursor: pointer;
+    z-index: 1000;
+  
+    @include md {
+      right: rem(40);
+      top: rem(40);
+    }
+  }
+
+  .threeSixtyContainer {
+    display: flex;
+    flex-direction: column;
+    width: 95vw;
+    height: 100%;
+    justify-content: center;
+  
+    @include md {
+      width: 35vw;
+    }
+
+    .text {
+      margin: rem(30) 0;
+      text-align: center;
+      color: getColorHex("white");
+    }
+  }
+}
+
+.zoomControls {
+  position: absolute;
+  right: rem(40);
+  bottom: rem(40);
+  display: flex;
+  gap: rem(12);
+  z-index: 10;
+}
+
+.zoomIcon {
+  width: rem(40);
+  height: rem(40);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
+
+.progressBarContainer {
+  width: 80%;
+  height: rem(2);
+  background-color: transparent;
+  border-radius: rem(2);
+  margin: rem(8) auto;
+  overflow: visible;
+  position: relative;
+  z-index: -1;
+
+  @include md {
+    width: 70%;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: rem(1);
+    background-color: getColorHex("steel-gray");
+    transform: translateY(-50%);
+  }
+}
+
+.progressBar {
+  height: 100%;
+  background-color: getColorHex("white");
+  transition: width 0.2s ease-out;
+  position: relative;
+  z-index: 1;
+}
+
+.turntableWrapper {
+  transition: transform 0.2s ease-out;
+}

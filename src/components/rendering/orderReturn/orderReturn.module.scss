@@ -1,0 +1,1171 @@
+@import "./../../../assets/styles/main.scss";
+
+.orderReturnContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+  max-width: rem(1200);
+  margin: 0 auto;
+  gap: rem(32);
+  padding: rem(24) rem(20);
+
+  @include md {
+    gap: rem(40);
+    padding: rem(40) rem(60);
+  }
+
+  @include xl {
+    gap: rem(48);
+    padding: rem(60) rem(80);
+  }
+}
+
+.backButton {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(14);
+  line-height: rem(18);
+  letter-spacing: rem(0.6);
+  color: getColorHex("green-dark");
+  display: flex;
+  align-items: center;
+  background: none;
+  border: 0;
+  padding: 0;
+  gap: rem(8);
+  cursor: pointer;
+  align-self: flex-start;
+  margin-bottom: rem(8);
+
+  @include md {
+    font-size: rem(16);
+    line-height: rem(22);
+    gap: rem(12);
+  }
+
+  .backIcon {
+    width: rem(24);
+    height: rem(24);
+    transform: rotate(180deg);
+
+    @include md {
+      width: rem(28);
+      height: rem(28);
+    }
+  }
+
+  span {
+    padding-bottom: rem(2);
+    border-bottom: rem(1) solid getColorHex("green-dark");
+  }
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.orderTitle {
+  @include heading_regular;
+  font-weight: 500;
+  font-size: rem(28);
+  line-height: rem(34);
+  letter-spacing: rem(0.6);
+  color: getColorHex("green-dark");
+  text-transform: uppercase;
+  margin: 0;
+  text-align: center;
+
+  @include md {
+    font-size: rem(32);
+    line-height: rem(36);
+  }
+
+  @include xl {
+    font-size: rem(36);
+    line-height: rem(42);
+  }
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: rem(20);
+  padding: rem(24);
+  border: rem(1) solid getColorHex("grey-light");
+  background-color: getColorHex("white");
+
+  @include md {
+    gap: rem(24);
+    padding: rem(32);
+  }
+
+  @include xl {
+    gap: rem(28);
+    padding: rem(40);
+  }
+}
+
+.sectionTitle {
+  @include heading_regular;
+  font-weight: 500;
+  font-size: rem(18);
+  line-height: rem(24);
+  letter-spacing: rem(0.4);
+  color: getColorHex("black");
+  margin: 0;
+
+  @include md {
+    font-size: rem(20);
+    line-height: rem(26);
+  }
+
+  h3 {
+    margin: 0;
+  }
+}
+
+.orderDateText {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(12);
+  line-height: rem(18);
+  letter-spacing: rem(0.2);
+  color: getColorHex("grey-mid");
+  margin: 0 0 rem(20) 0;
+
+  @include md {
+    font-size: rem(14);
+    line-height: rem(20);
+    margin: 0 0 rem(24) 0;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.itemsList {
+  display: flex;
+  flex-direction: column;
+  gap: rem(24);
+  width: 100%;
+
+  @include md {
+    gap: rem(32);
+  }
+}
+
+.returnItem {
+  display: flex;
+  gap: rem(16);
+  width: 100%;
+  padding-bottom: rem(24);
+  border-bottom: rem(1) solid getColorHex("grey-light");
+
+  @include md {
+    gap: rem(20);
+    padding-bottom: rem(32);
+  }
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+}
+
+.itemCheckbox {
+  display: flex;
+  align-items: flex-start;
+  padding-top: rem(4);
+}
+
+.checkbox {
+  width: rem(20);
+  height: rem(20);
+  cursor: pointer;
+  accent-color: getColorHex("green-dark");
+
+  @include md {
+    width: rem(24);
+    height: rem(24);
+  }
+}
+
+.itemImageContainer {
+  display: flex;
+  align-self: flex-start;
+  width: rem(100);
+  min-width: rem(100);
+  aspect-ratio: 3/4;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+
+  @include md {
+    width: rem(120);
+    min-width: rem(120);
+  }
+}
+
+.itemImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.itemDetails {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: rem(8);
+  width: 100%;
+
+  @include md {
+    gap: rem(12);
+  }
+}
+
+.itemBrand {
+  @include body_regular;
+  font-weight: 500;
+  font-size: rem(14);
+  line-height: rem(20);
+  letter-spacing: rem(0.4);
+  color: getColorHex("black");
+  margin: 0;
+  text-transform: uppercase;
+
+  @include md {
+    font-size: rem(16);
+    line-height: rem(22);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.itemName {
+  @include heading_regular;
+  font-weight: 400;
+  font-size: rem(16);
+  line-height: rem(22);
+  letter-spacing: rem(0.2);
+  color: getColorHex("black");
+  margin: 0;
+
+  @include md {
+    font-size: rem(18);
+    line-height: rem(24);
+  }
+
+  h4 {
+    margin: 0;
+  }
+}
+
+.itemReference {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(12);
+  line-height: rem(18);
+  letter-spacing: rem(0.2);
+  color: getColorHex("grey-mid");
+  margin: 0;
+
+  @include md {
+    font-size: rem(14);
+    line-height: rem(20);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.itemPrice {
+  @include heading_regular;
+  font-weight: 500;
+  font-size: rem(16);
+  line-height: rem(22);
+  letter-spacing: rem(0.2);
+  color: getColorHex("black");
+  margin: rem(4) 0 0 0;
+
+  @include md {
+    font-size: rem(18);
+    line-height: rem(24);
+    margin: rem(8) 0 0 0;
+  }
+
+  h4 {
+    margin: 0;
+  }
+}
+
+.itemWarranty {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(12);
+  line-height: rem(18);
+  letter-spacing: rem(0.2);
+  color: getColorHex("grey-mid");
+  margin: rem(4) 0 0 0;
+
+  @include md {
+    font-size: rem(14);
+    line-height: rem(20);
+    margin: rem(8) 0 0 0;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.reasonDropdown {
+  display: flex;
+  flex-direction: column;
+  gap: rem(8);
+  margin-top: rem(12);
+  width: 100%;
+  max-width: rem(300);
+
+  @include md {
+    margin-top: rem(16);
+    max-width: rem(400);
+  }
+}
+
+.reasonLabel {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(12);
+  line-height: rem(18);
+  letter-spacing: rem(0.2);
+  color: getColorHex("black");
+  margin: 0;
+
+  @include md {
+    font-size: rem(14);
+    line-height: rem(20);
+  }
+}
+
+.selectWrapper {
+  position: relative;
+  width: 100%;
+}
+
+.select {
+  width: 100%;
+  padding: rem(12) rem(40) rem(12) rem(16);
+  border: rem(1) solid getColorHex("grey-light");
+  background-color: getColorHex("white");
+  @include body_regular;
+  font-size: rem(14);
+  line-height: rem(20);
+  color: getColorHex("black");
+  appearance: none;
+  cursor: pointer;
+
+  @include md {
+    padding: rem(14) rem(44) rem(14) rem(18);
+    font-size: rem(16);
+    line-height: rem(22);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: getColorHex("green-dark");
+  }
+}
+
+.selectArrow {
+  position: absolute;
+  right: rem(12);
+  top: 50%;
+  transform: translateY(-50%);
+  width: rem(20);
+  height: rem(20);
+  pointer-events: none;
+
+  @include md {
+    width: rem(24);
+    height: rem(24);
+  }
+}
+
+.estimatedReturn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: rem(20);
+  border-top: rem(1) solid getColorHex("grey-light");
+  margin-top: rem(8);
+
+  @include md {
+    padding-top: rem(24);
+    margin-top: rem(12);
+  }
+}
+
+.estimatedLabel {
+  @include body_regular;
+  font-weight: 500;
+  font-size: rem(16);
+  line-height: rem(22);
+  letter-spacing: rem(0.4);
+  color: getColorHex("black");
+  margin: 0;
+
+  @include md {
+    font-size: rem(18);
+    line-height: rem(24);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.estimatedTotal {
+  @include heading_regular;
+  font-weight: 500;
+  font-size: rem(20);
+  line-height: rem(26);
+  letter-spacing: rem(0.4);
+  color: getColorHex("black");
+  margin: 0;
+
+  @include md {
+    font-size: rem(24);
+    line-height: rem(30);
+  }
+
+  h3 {
+    margin: 0;
+  }
+}
+
+.returnOptions {
+  display: flex;
+  gap: rem(16);
+  width: 100%;
+
+  @include md {
+    gap: rem(24);
+  }
+}
+
+.returnOption {
+  display: flex;
+  align-items: center;
+  gap: rem(12);
+  padding: rem(16) rem(24);
+  border: rem(2) solid getColorHex("grey-light");
+  background-color: getColorHex("white");
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex: 1;
+
+  @include md {
+    padding: rem(20) rem(32);
+    gap: rem(16);
+  }
+
+  svg {
+    width: rem(24);
+    height: rem(24);
+    flex-shrink: 0;
+
+    @include md {
+      width: rem(28);
+      height: rem(28);
+    }
+  }
+
+  span {
+    @include body_regular;
+    font-weight: 500;
+    font-size: rem(14);
+    line-height: rem(20);
+    letter-spacing: rem(0.4);
+    color: getColorHex("black");
+    text-transform: uppercase;
+
+    @include md {
+      font-size: rem(16);
+      line-height: rem(22);
+    }
+  }
+
+  &:hover {
+    border-color: getColorHex("green-dark");
+  }
+
+  &.active {
+    border-color: getColorHex("green-dark"); 
+  }
+}
+
+.deliveryMethods {
+  display: flex;
+  flex-direction: column;
+  gap: rem(16);
+  margin-top: rem(16);
+  width: 100%;
+
+  @include md {
+    gap: rem(20);
+    margin-top: rem(20);
+  }
+}
+
+.deliveryMethod {
+  display: flex;
+  align-items: flex-start;
+  gap: rem(16);
+  padding: rem(16);
+  border: rem(1) solid getColorHex("grey-light");
+  background-color: getColorHex("white");
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  @include md {
+    padding: rem(20);
+    gap: rem(20);
+  }
+
+  &:has(input:checked) {
+    border-color: getColorHex("green-dark"); 
+  }
+
+  &:hover {
+    border-color: getColorHex("green-dark");
+  }
+}
+
+.radio {
+  width: rem(20);
+  height: rem(20);
+  cursor: pointer;
+  accent-color: getColorHex("green-dark");
+  margin-top: rem(2);
+  flex-shrink: 0;
+
+  @include md {
+    width: rem(24);
+    height: rem(24);
+  }
+}
+
+.deliveryMethodContent {
+  display: flex;
+  flex-direction: column;
+  gap: rem(8);
+  flex: 1;
+
+  @include md {
+    gap: rem(12);
+  }
+}
+
+.methodTitle {
+  @include body_regular;
+  font-weight: 500;
+  font-size: rem(14);
+  line-height: rem(20);
+  letter-spacing: rem(0.4);
+  color: getColorHex("black");
+  margin: 0;
+
+  @include md {
+    font-size: rem(16);
+    line-height: rem(22);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.methodDescription {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(12);
+  line-height: rem(18);
+  letter-spacing: rem(0.2);
+  color: getColorHex("grey-mid");
+  margin: 0;
+
+  @include md {
+    font-size: rem(14);
+    line-height: rem(20);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.methodDate {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(12);
+  line-height: rem(18);
+  letter-spacing: rem(0.2);
+  color: getColorHex("grey-mid");
+  margin: 0;
+
+  @include md {
+    font-size: rem(14);
+    line-height: rem(20);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.methodPrice {
+  @include body_regular;
+  font-weight: 500;
+  font-size: rem(14);
+  line-height: rem(20);
+  letter-spacing: rem(0.2);
+  color: getColorHex("black");
+  margin: rem(4) 0 0 0;
+
+  @include md {
+    font-size: rem(16);
+    line-height: rem(22);
+    margin: rem(8) 0 0 0;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.shippingAddressHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: rem(12);
+  cursor: pointer;
+}
+
+.checkboxText {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(14);
+  line-height: rem(20);
+  letter-spacing: rem(0.2);
+  color: getColorHex("black");
+  margin: 0;
+
+  @include md {
+    font-size: rem(16);
+    line-height: rem(22);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.addAddressLink {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(12);
+  line-height: rem(18);
+  letter-spacing: rem(0.4);
+  color: getColorHex("green-dark");
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+
+  @include md {
+    font-size: rem(14);
+    line-height: rem(20);
+  }
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.submitContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.submitButton {
+  @include body_regular;
+  font-weight: 500;
+  text-transform: uppercase;
+  min-width: rem(280);
+
+  @include md {
+    min-width: rem(320);
+  }
+}
+
+// Address Form Styles
+.addressForm {
+  display: flex;
+  flex-direction: column;
+  gap: rem(20);
+  width: 100%;
+  margin-top: rem(20);
+
+  @include md {
+    gap: rem(24);
+    margin-top: rem(24);
+  }
+}
+
+.formRow {
+  display: flex;
+  flex-direction: column;
+  gap: rem(20);
+  width: 100%;
+
+  @include md {
+    flex-direction: row;
+    gap: rem(24);
+  }
+}
+
+.formField {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+}
+
+.emailNote {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(11);
+  line-height: rem(16);
+  letter-spacing: rem(0.2);
+  color: getColorHex("grey-mid");
+  margin: rem(4) 0 0 0;
+  font-style: italic;
+
+  @include md {
+    font-size: rem(12);
+    line-height: rem(18);
+    margin: rem(6) 0 0 0;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+// Store Return Section Styles
+.storeReturnSection {
+  display: flex;
+  flex-direction: column;
+  gap: rem(24);
+  width: 100%;
+  margin-top: rem(16);
+
+  @include md {
+    gap: rem(32);
+    margin-top: rem(20);
+  }
+}
+
+.storeSelector {
+  display: flex;
+  flex-direction: column;
+  gap: rem(12);
+  width: 100%;
+
+  @include md {
+    gap: rem(16);
+  }
+}
+
+.storeSelectorTitle {
+  @include heading_regular;
+  font-weight: 500;
+  font-size: rem(16);
+  line-height: rem(22);
+  letter-spacing: rem(0.4);
+  color: getColorHex("black");
+  margin: 0;
+
+  @include md {
+    font-size: rem(18);
+    line-height: rem(24);
+  }
+
+  h4 {
+    margin: 0;
+  }
+}
+
+.storeSelect {
+  width: 100%;
+  padding: rem(12) rem(40) rem(12) rem(16);
+  border: rem(1) solid getColorHex("grey-light");
+  background-color: getColorHex("white");
+  @include body_regular;
+  font-size: rem(14);
+  line-height: rem(20);
+  color: getColorHex("black");
+  appearance: none;
+  cursor: pointer;
+
+  @include md {
+    padding: rem(14) rem(44) rem(14) rem(18);
+    font-size: rem(16);
+    line-height: rem(22);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: getColorHex("green-dark");
+  }
+}
+
+.storeInfo {
+  display: flex;
+  flex-direction: column;
+  gap: rem(12);
+  width: 100%;
+  padding: rem(20);
+  border: rem(1) solid getColorHex("grey-light");
+  background-color: getColorHex("white");
+
+  @include md {
+    gap: rem(16);
+    padding: rem(24);
+  }
+}
+
+.storeInfoTitle {
+  @include heading_regular;
+  font-weight: 500;
+  font-size: rem(16);
+  line-height: rem(22);
+  letter-spacing: rem(0.4);
+  color: getColorHex("black");
+  margin: rem(8) 0 0 0;
+
+  @include md {
+    font-size: rem(18);
+    line-height: rem(24);
+    margin: rem(12) 0 0 0;
+  }
+
+  h4 {
+    margin: 0;
+  }
+
+  &:first-child {
+    margin-top: 0;
+  }
+}
+
+.storeAddress {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(14);
+  line-height: rem(20);
+  letter-spacing: rem(0.2);
+  color: getColorHex("grey-mid");
+  margin: 0;
+
+  @include md {
+    font-size: rem(16);
+    line-height: rem(22);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.storeTiming {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(14);
+  line-height: rem(20);
+  letter-spacing: rem(0.2);
+  color: getColorHex("grey-mid");
+  margin: 0;
+
+  @include md {
+    font-size: rem(16);
+    line-height: rem(22);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.dateTimeSelector {
+  display: flex;
+  flex-direction: column;
+  gap: rem(20);
+  width: 100%;
+
+  @include md {
+    gap: rem(24);
+  }
+}
+
+.dateTimeTitle {
+  @include heading_regular;
+  font-weight: 500;
+  font-size: rem(16);
+  line-height: rem(22);
+  letter-spacing: rem(0.6);
+  color: getColorHex("black");
+  margin: 0;
+  text-transform: uppercase;
+
+  @include md {
+    font-size: rem(18);
+    line-height: rem(24);
+  }
+
+  h4 {
+    margin: 0;
+  }
+}
+
+.monthNavigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: rem(16);
+}
+
+.monthNavButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: rem(40);
+  height: rem(40);
+  background: none;
+  border: rem(1) solid getColorHex("grey-light");
+  cursor: pointer;
+  padding: rem(8);
+  transition: all 0.3s ease;
+
+  @include md {
+    width: rem(48);
+    height: rem(48);
+  }
+
+  &:hover {
+    border-color: getColorHex("green-dark");
+    background-color: getColorHex("green-tint");
+  }
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.monthYear {
+  @include body_regular;
+  font-weight: 500;
+  font-size: rem(14);
+  line-height: rem(20);
+  letter-spacing: rem(0.4);
+  color: getColorHex("black");
+  margin: 0;
+  flex: 1;
+  text-align: center;
+
+  @include md {
+    font-size: rem(16);
+    line-height: rem(22);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.dateGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: rem(8);
+  width: 100%;
+
+  @include md {
+    gap: rem(12);
+  }
+}
+
+.dateCellEmpty {
+  // Empty cell for spacing - no styles needed
+  display: none;
+}
+
+.dateCell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: rem(12) rem(8);
+  border: rem(1) solid getColorHex("grey-light");
+  background-color: getColorHex("white");
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-height: rem(60);
+
+  @include md {
+    padding: rem(16) rem(12);
+    min-height: rem(70);
+  }
+
+  &:hover {
+    border-color: getColorHex("green-dark");
+  }
+
+  &.dateCellSelected {
+    border-color: getColorHex("chocolate-brown");
+    background-color: getColorHex("chocolate-brown");
+    color: getColorHex("white");
+
+    .dayName,
+    .dayNumber {
+      color: getColorHex("white");
+    }
+  }
+}
+
+.dayName {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(10);
+  line-height: rem(14);
+  letter-spacing: rem(0.2);
+  color: getColorHex("grey-mid");
+  margin: 0 0 rem(4) 0;
+  text-transform: uppercase;
+
+  @include md {
+    font-size: rem(12);
+    line-height: rem(16);
+  }
+}
+
+.dayNumber {
+  @include body_regular;
+  font-weight: 500;
+  font-size: rem(14);
+  line-height: rem(20);
+  letter-spacing: rem(0.2);
+  color: getColorHex("black");
+  margin: 0;
+
+  @include md {
+    font-size: rem(16);
+    line-height: rem(22);
+  }
+}
+
+.timeSlots {
+  display: flex;
+  flex-direction: column;
+  gap: rem(12);
+  width: 100%;
+
+  @include md {
+    gap: rem(16);
+  }
+}
+
+.timeSlotsLabel {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(12);
+  line-height: rem(18);
+  letter-spacing: rem(0.2);
+  color: getColorHex("grey-mid");
+  margin: 0;
+
+  @include md {
+    font-size: rem(14);
+    line-height: rem(20);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.timeSlotsGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: rem(8);
+  width: 100%;
+
+  @include md {
+    gap: rem(12);
+  }
+}
+
+.timeSlot {
+  @include body_regular;
+  font-weight: 400;
+  font-size: rem(14);
+  line-height: rem(20);
+  letter-spacing: rem(0.2);
+  color: getColorHex("black");
+  background-color: getColorHex("white");
+  border: rem(1) solid getColorHex("grey-light");
+  padding: rem(10) rem(20);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: rem(80);
+
+  @include md {
+    font-size: rem(16);
+    line-height: rem(22);
+    padding: rem(12) rem(24);
+    min-width: rem(100);
+  }
+
+  &:hover {
+    border-color: getColorHex("green-dark");
+  }
+
+  &.timeSlotSelected {
+    border-color: getColorHex("chocolate-brown");
+    background-color: getColorHex("chocolate-brown");
+    color: getColorHex("white");
+  }
+}
+
